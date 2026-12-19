@@ -24,6 +24,8 @@ Prove a live person was present, without storing their face. A random eye moveme
 - version
 - session id and session nonce
 - attendee id chosen by the organizer, not a national id number
+- display name, for example Bang Andi
+- employee or student number issued by the organizer, for example 326678-10
 - challenge id and challenge result, pass or fail, plus a confidence score
 - issued at and expires at, short window in minutes
 - device key id, so a lost phone can be revoked
@@ -69,6 +71,6 @@ Same signing approach, same verifier pattern, same honesty about labels and limi
 ## Open decisions for the owner
 
 - Challenge style decided 19 Dec 2026: two random steps from up, down, right, left.
-- Attendee identity: organizer issued code, phone number, or wallet address.
+- Attendee identity decided 19 Dec 2026: display name plus organizer issued employee or student number, for example Bang Andi, 326678-10. No national id number in the payload.
 - Pilot target: class, small team, or community event.
 - Name: Eye Attendance is a working name only.
