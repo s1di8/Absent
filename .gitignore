@@ -1,0 +1,10 @@
+*.pem
+*.key
+.env
+__pycache__/
+node_modules/
+# Never commit camera captures or biometric samples
+*.mp4
+*.mov
+captures/
+samples/
