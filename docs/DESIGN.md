@@ -16,7 +16,7 @@ Prove a live person was present, without storing their face. A random eye moveme
 2. The attendee scans the session QR or opens the session link on their own phone.
 3. The phone shows a random two step eye challenge using four directions only: up, down, right, left. For example right then left. The sequence is generated per attempt, never reused. Two steps keep attendance fast while the random order defeats static photos and replayed video.
 4. The front camera checks the eye movement live on the device. Raw video does not leave the phone.
-5. On success, the phone shows the word VERIFIED, builds a small payload, signs it, and then shows the signed QR code for the attendee to present, or sends the code back to the session.
+5. On success, the phone shows the word VERIFIED, builds a small payload, signs it, and then shows the signed QR code for the attendee to present. The QR on screen refreshes every 1 minute inside the 15 minute session window, so a screenshot goes stale within a minute while the worker still has time to queue, or sends the code back to the session.
 6. The verifier checks the signature, the session nonce, the expiry, and that this attendee has not already checked in. Result: present, with a time stamp.
 
 ## Signed payload, draft fields
