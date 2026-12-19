@@ -1,0 +1,74 @@
+# Eye Attendance, design notes v0
+
+Status: private early design, 19 December 2026. Product planned for mid Q1 2027, after QR Photo Consistency ships its APK and demo. Nothing here is built yet. Decisions marked open are the owner's to make.
+
+## Problem
+
+Attendance is easy to delegate. A friend signs you in, a static photo or an old video passes a camera check, and a shared QR code can be screenshotted and reused by anyone.
+
+## Idea in one line
+
+Prove a live person was present, without storing their face. A random eye movement challenge runs on the phone, the result is sealed into a signed QR, and a verifier checks the signature, the challenge, and the time window.
+
+## Flow
+
+1. The verifier (teacher, team lead, event desk) opens a session. The session has an id, a short expiry, and a one time nonce.
+2. The attendee scans the session QR or opens the session link on their own phone.
+3. The phone shows a random eye challenge, for example follow the dot left, up, right, blink twice. The sequence is generated per attempt, never reused.
+4. The front camera checks the eye movement live on the device. Raw video does not leave the phone.
+5. On success, the phone builds a small payload and signs it. The payload becomes a QR code the attendee shows, or a code the app sends back to the session.
+6. The verifier checks the signature, the session nonce, the expiry, and that this attendee has not already checked in. Result: present, with a time stamp.
+
+## Signed payload, draft fields
+
+- version
+- session id and session nonce
+- attendee id chosen by the organizer, not a national id number
+- challenge id and challenge result, pass or fail, plus a confidence score
+- issued at and expires at, short window in minutes
+- device key id, so a lost phone can be revoked
+- signature over all fields above
+
+No raw biometric data in the payload. No face image, no eye template, no video. The QR carries proof, not identity documents.
+
+## Privacy rules
+
+- Camera frames are processed on the device and discarded.
+- Location is off by default. If an organizer ever needs it, it is opt in per session and shown to the attendee before the challenge starts.
+- The organizer sees present or absent and the time. Nothing else.
+- Keys belong to the attendee device. Losing a phone means revoking that device key, not losing an account password.
+
+## Threat model, honest limits
+
+What this stops:
+
+- Signing in for a friend who is not there, because the challenge needs a live face on the attendee device.
+- Static photo and replayed video, because the challenge sequence is random per attempt.
+- Screenshot reuse, because the payload carries a session nonce and a short expiry.
+- Editing the result, because the payload is signed.
+
+What this does not stop yet:
+
+- A rooted or emulated phone faking camera input. Device attestation is a later step, and it must stay optional so cheap phones still work.
+- The attendee handing their unlocked phone to someone else in the room. That is a people problem, not a camera problem.
+- Coercion. No attendance tool solves that.
+
+Saying these limits out loud is part of the product. A proof tool that hides its limits is not a proof tool.
+
+## Shared core with QR Photo Consistency
+
+Same signing approach, same verifier pattern, same honesty about labels and limits. One product proves a photo is real. This one proves a person was present. Both seal the proof into a QR anyone can check.
+
+## Roadmap
+
+1. Eye challenge prototype on Android, on device only.
+2. Signed payload format and verifier page.
+3. Session flow for one small class or team pilot.
+4. Device key revocation and organizer dashboard, only if the pilot asks for it.
+
+## Open decisions for the owner
+
+- Challenge style: follow the dot, look at corners, blink pattern, or a mix.
+- Attendee identity: organizer issued code, phone number, or wallet address.
+- Pilot target: class, small team, or community event.
+- Name: Eye Attendance is a working name only.
