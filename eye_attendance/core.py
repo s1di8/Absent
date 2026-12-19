@@ -22,7 +22,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
 from cryptography.hazmat.primitives import serialization
 
 TOKEN_PREFIX = "EA1"
-CHALLENGE_STEPS = ("left", "right", "up", "down", "blink", "blink_twice")
+CHALLENGE_STEPS = ("up", "down", "right", "left")
 
 
 def _b64url_encode(data: bytes) -> str:
@@ -70,11 +70,11 @@ class Session:
     challenge: Challenge
 
 
-def generate_challenge(length: int = 5) -> Challenge:
+def generate_challenge(length: int = 2) -> Challenge:
     """Generate a fresh random challenge with no immediate repeated step."""
 
-    if length < 3:
-        raise ValueError("challenge length must be at least 3")
+    if length < 2:
+        raise ValueError("challenge length must be at least 2")
     steps: list[str] = []
     while len(steps) < length:
         step = secrets.choice(CHALLENGE_STEPS)
