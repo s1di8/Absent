@@ -14,7 +14,7 @@ Prove a live person was present, without storing their face. A random eye moveme
 
 1. The verifier (teacher, team lead, event desk) opens a session. The session has an id, a short expiry, and a one time nonce.
 2. The attendee scans the session QR or opens the session link on their own phone.
-3. The phone shows a random eye challenge, for example follow the dot left, up, right, blink twice. The sequence is generated per attempt, never reused.
+3. The phone shows a random two step eye challenge using four directions only: up, down, right, left. For example right then left. The sequence is generated per attempt, never reused. Two steps keep attendance fast while the random order defeats static photos and replayed video.
 4. The front camera checks the eye movement live on the device. Raw video does not leave the phone.
 5. On success, the phone builds a small payload and signs it. The payload becomes a QR code the attendee shows, or a code the app sends back to the session.
 6. The verifier checks the signature, the session nonce, the expiry, and that this attendee has not already checked in. Result: present, with a time stamp.
@@ -68,7 +68,7 @@ Same signing approach, same verifier pattern, same honesty about labels and limi
 
 ## Open decisions for the owner
 
-- Challenge style: follow the dot, look at corners, blink pattern, or a mix.
+- Challenge style decided 19 Dec 2026: two random steps from up, down, right, left.
 - Attendee identity: organizer issued code, phone number, or wallet address.
 - Pilot target: class, small team, or community event.
 - Name: Eye Attendance is a working name only.
