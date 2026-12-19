@@ -98,8 +98,9 @@ class EyeAttendanceCoreTests(unittest.TestCase):
             )
 
     def test_challenge_has_no_immediate_repeats(self):
-        challenge = generate_challenge(8)
-        self.assertEqual(len(challenge.steps), 8)
+        challenge = generate_challenge()
+        self.assertEqual(len(challenge.steps), 2)
+        self.assertTrue(set(challenge.steps) <= {"up", "down", "right", "left"})
         self.assertTrue(
             all(a != b for a, b in zip(challenge.steps, challenge.steps[1:]))
         )
