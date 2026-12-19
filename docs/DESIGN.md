@@ -12,7 +12,7 @@ Prove a live person was present, without storing their face. A random eye moveme
 
 ## Flow
 
-1. The verifier (teacher, team lead, event desk) opens a session. The session has an id, a short expiry, and a one time nonce.
+1. The verifier (teacher, team lead, event desk) opens a session. The session has an id, a 15 minute expiry, and a one time nonce.
 2. The attendee scans the session QR or opens the session link on their own phone.
 3. The phone shows a random two step eye challenge using four directions only: up, down, right, left. For example right then left. The sequence is generated per attempt, never reused. Two steps keep attendance fast while the random order defeats static photos and replayed video.
 4. The front camera checks the eye movement live on the device. Raw video does not leave the phone.
@@ -27,7 +27,7 @@ Prove a live person was present, without storing their face. A random eye moveme
 - display name, for example Bang Andi
 - employee or student number issued by the organizer, for example 326678-10
 - challenge id and challenge result, pass or fail, plus a confidence score
-- issued at and expires at, short window in minutes
+- issued at and expires at, 15 minute window, decided 19 Dec 2026, long enough for a gate queue and short enough to stop screenshot sharing
 - device key id, so a lost phone can be revoked
 - signature over all fields above
 
@@ -46,7 +46,7 @@ What this stops:
 
 - Signing in for a friend who is not there, because the challenge needs a live face on the attendee device.
 - Static photo and replayed video, because the challenge sequence is random per attempt.
-- Screenshot reuse, because the payload carries a session nonce and a short expiry.
+- Screenshot reuse, because the payload carries a session nonce and a 15 minute expiry.
 - Editing the result, because the payload is signed.
 
 What this does not stop yet:
